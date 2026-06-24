@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h4>Create Car Data</h4>
+        <form method="POST" action="{% url 'createcar' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Nama Mobil</label>
+                <input type="text" class="form-control" name="carName" required>
+            </div>
+            <div class="form-group">
+                <label>Brand</label>
+                <input type="text" class="form-control" name="carBrand" required>
+            </div>
+            <div class="form-group">
+                <label>Model</label>
+                <input type="text" class="form-control" name="carModel" required>
+            </div>
+            <div class="form-group">
+                <label>Price (USD)</label>
+                <input type="text" class="form-control" name="carPrice" required>
+            </div>
+            <button type="submit" class="btn btn-primary mt-2">Save</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

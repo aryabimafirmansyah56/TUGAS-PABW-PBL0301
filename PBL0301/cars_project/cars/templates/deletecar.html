@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <h4>Delete Car Data</h4>
+        <form method="POST" action="{% url 'deletecarsave' %}">
+            {% csrf_token %}
+            <input type="hidden" name="carId" value="{{ car.id }}">
+            <div class="alert alert-danger">
+                <p>Apakah Anda yakin ingin menghapus data mobil berikut?</p>
+                <p><strong>ID:</strong> {{ car.id }}</p>
+                <p><strong>Nama:</strong> {{ car.carname }}</p>
+                <p><strong>Brand:</strong> {{ car.carbrand }}</p>
+                <p><strong>Model:</strong> {{ car.carmodel }}</p>
+                <p><strong>Price:</strong> {{ car.carprice }}</p>
+            </div>
+            <button type="submit" class="btn btn-danger">Ya, Hapus!</button>
+            <a href="{% url 'readcar' %}" class="btn btn-secondary">Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
